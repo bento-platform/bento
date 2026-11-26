@@ -5,6 +5,8 @@ location /api/beacon/ {
     include /gateway/conf/rate_limit_beacon.conf;  # More aggressive than the proxy.conf ones
     include /gateway/conf/proxy.conf;
     include /gateway/conf/proxy_extra.conf;
+    # The prefix is stripped below, tell Beacon what it was so it can build correct self-links (for Swagger UI)
+    proxy_set_header X-Forwarded-Prefix /api/beacon;
 
     # Forward request to Beacon
     rewrite ^ $request_uri;
