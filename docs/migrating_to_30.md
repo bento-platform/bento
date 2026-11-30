@@ -1,4 +1,4 @@
-# Migrating to Bento v29
+# Migrating to Bento v30
 
 ## 1. Update the Bento environment
 
