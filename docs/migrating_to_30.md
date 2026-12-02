@@ -25,7 +25,7 @@ Two new variables control it:
 
 - `BENTO_PUBLIC_BANNER_REPO` (default `''`): the GitHub API URL of the repository's issues. When empty, no
   banner is shown. The banner shows the newest open issue with the `announcement` label.
-- `BENTO_PUBLIC_BANNER_CACHE_LIFE` (default `3600`): how many seconds the announcement is cached before Bento
+- `BENTO_PUBLIC_BANNER_CACHE_TTL` (default `3600`): how many seconds the announcement is cached before Bento
   Public checks GitHub again. It must be a whole number of seconds. If it is unset or invalid, the default is used.
 
 To turn on the banner, add the following to `local.env`:
@@ -33,7 +33,7 @@ To turn on the banner, add the following to `local.env`:
 ```bash
 # local.env
 BENTO_PUBLIC_BANNER_REPO='https://api.github.com/repos/<owner>/<repo>/issues'
-BENTO_PUBLIC_BANNER_CACHE_LIFE=3600
+BENTO_PUBLIC_BANNER_CACHE_TTL=3600
 
 
 ## 4. Restart Bento

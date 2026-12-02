@@ -109,3 +109,11 @@ data hosted by a Bento node.
 
 When deploying a Bento instance, make sure that the discovery settings are configured properly at the necessary levels.
 Consult the [public discovery](./public_discovery.md) documentation for more details.
+
+## Announcement banner, 
+Bento web loaded a Banner from the GitHub issues API of a repository you choose.
+
+BENTO_PUBLIC_BANNER_REPO (default ''): the GitHub API URL of the repository's issues. When empty, no
+banner is shown. The banner shows the newest open issue with the announcement label.
+BENTO_PUBLIC_BANNER_CACHE_TTL (default 3600): how many seconds the announcement is cached before Bento
+Public checks GitHub again.
