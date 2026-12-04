@@ -72,18 +72,7 @@ set `BENTO_AUTHZ_PCGL_ACTION_METHOD` and `BENTO_AUTHZ_PCGL_ACTION_ENDPOINT` to t
 See [PCGL authorization delegation](./pcgl_authorization.md) for the requirements and all settings.
 
 
-## 4. Create the ETL Docker network
-
-The gateway joins the ETL network even if ETL is disabled, so this step is needed on every instance.
-
-```bash
-./bentoctl.bash init-docker
-```
-
-To enable ETL, follow [Setting up ETL](./etl.md#setting-up-etl).
-
-
-## 5. Restart Bento
+## 4. Restart Bento
 
 ```bash
 ./bentoctl.bash start

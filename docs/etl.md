@@ -4,7 +4,7 @@
 services. A job extracts raw data from an S3 store, transforms it into Bento data types, and loads the result into
 Katsu.
 
-ETL is optional and disabled by default. The version in `etc/bento.env` is a pull request image.
+ETL is optional and disabled by default.
 
 
 ## How it is connected
@@ -41,7 +41,7 @@ BENTO_ETL_ENABLED='true'
 ./bentoctl.bash init-dirs    # Creates the ETL data directory (job status database)
 ```
 
-Recreate the gateway so that it joins the ETL network and routes `/api/etl`:
+Restart the gateway so that it picks up `BENTO_ETL_ENABLED` and routes `/api/etl`:
 
 ```bash
 ./bentoctl.bash restart gateway
@@ -84,8 +84,8 @@ bento_authz create grant \
   'ingest:data' 'create:dataset' 'delete:dataset'
 ```
 
-Alternatively, add the same grant to `lib/authz/static_data.json` and restart the authorization service
-(`./bentoctl.bash restart authz`):
+Alternatively, add the same grant to `lib/authz/static_data.json` (created by `./bentoctl.bash init-static authz`)
+and restart the authorization service (`./bentoctl.bash restart authz`):
 
 ```json
 {
@@ -97,7 +97,9 @@ Alternatively, add the same grant to `lib/authz/static_data.json` and restart th
 }
 ```
 
-The resource can be narrowed to a single project if ETL should only write there.
+The resource can be narrowed to a single project if ETL should only write there. Submitting a job requires these
+permissions on everything, though (see [Authorization](#authorization)), so with a narrowed grant the `etl` client
+can no longer submit jobs itself: users, or a dedicated client, must submit them.
 
 ### 5. Configure the S3 store
 
@@ -154,7 +156,8 @@ Jobs run as the `etl` client, so submitting one requires that client's permissio
 submit jobs, but not read their statuses or delete them.
 
 In the OpenAPI UI, give an access token to the **Authorize** button. For the `etl` client, get one with the client
-credentials grant from `https://<BENTOV2_AUTH_DOMAIN>/realms/<BENTOV2_AUTH_REALM>/protocol/openid-connect/token`
+credentials grant from the `token_endpoint` given by `BENTO_OPENID_CONFIG_URL`; with Bento's own Keycloak, this is
+`https://<BENTOV2_AUTH_DOMAIN>/realms/<BENTOV2_AUTH_REALM>/protocol/openid-connect/token`
 (see [Bento ETL authorization](https://github.com/bento-platform/bento_etl#authorization)).
 
 ### Pipelines and mapping files
@@ -180,6 +183,9 @@ docker run --rm --network bentov2-garage-net \
   amazon/aws-cli --endpoint-url http://bentov2-garage:3900 \
   s3 cp --recursive /mappings s3://etl/mappings/
 ```
+
+The network and container names assume the default `BENTOV2_PREFIX=bentov2`; otherwise use
+`${BENTOV2_PREFIX}-garage-net` and `${BENTOV2_PREFIX}-garage`.
 
 The jobs then use, for example, `"mappings_path": "s3://etl/mappings/phenopackets_mappings.json"`.
 
