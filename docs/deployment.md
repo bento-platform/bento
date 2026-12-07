@@ -113,7 +113,9 @@ Consult the [public discovery](./public_discovery.md) documentation for more det
 ## Announcement banner, 
 Bento web loaded a Banner from the GitHub issues API of a repository you choose.
 
-BENTO_PUBLIC_BANNER_REPO (default ''): the GitHub API URL of the repository's issues. When empty, no
+BENTO_PUBLIC_BANNER_FEED_SOURCE (default ''): the GitHub API URL of the repository's issues. When empty, no
 banner is shown. The banner shows the newest open issue with the announcement label.
+BENTO_PUBLIC_BANNER_FEED_TOKEN (default ''): bearer token sent in the Authorization header when calling
+the GitHub API URL of the repository's issues.
 BENTO_PUBLIC_BANNER_CACHE_TTL (default 3600): how many seconds the announcement is cached before Bento
 Public checks GitHub again.
