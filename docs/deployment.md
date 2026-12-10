@@ -110,7 +110,7 @@ data hosted by a Bento node.
 When deploying a Bento instance, make sure that the discovery settings are configured properly at the necessary levels.
 Consult the [public discovery](./public_discovery.md) documentation for more details.
 
-## Announcement banner, 
+## Announcement banner
 Bento Public loads a banner from 
 [the issues endpoint of a repository you choose](https://docs.github.com/en/rest/issues/issues?apiVersion=2026-03-10).
 Add a bearer token in the `Authorization` header when calling the GitHub API. 
