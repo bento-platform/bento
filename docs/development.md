@@ -131,6 +131,7 @@ The following is a list of all host port allocations for Bento services in devel
 | Drop Box         | 6000 | Unimplemented |
 | DRS              | 7007 | 5682          |
 | Elasticvue       | 8081 | `N/A`         |
+| ETL              | 6400 | 6456          |
 | Event relay      | 8750 | Unimplemented |
 | Katsu            | 8000 | 5678          |
 | Katsu DB         | 5432 | `N/A`         |
